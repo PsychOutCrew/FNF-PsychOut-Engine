@@ -6,7 +6,7 @@ permissions:
   discussions: write
 
 env:
-  PROJECT_NAME: PsychEngine
+  PROJECT_NAME: PsychOutEngine
   REPO_PATH: StepsPro112/FNF-PsychOut-Engine
 
 jobs:
