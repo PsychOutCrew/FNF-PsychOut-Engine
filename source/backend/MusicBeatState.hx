@@ -111,7 +111,7 @@ class MusicBeatState extends FlxState
 	override function destroy()
 	{
 		#if HSCRIPT_ALLOWED
-		callOnScripts('onDestroy');
+		callOnGlobalScripts('onDestroy');
 		for (script in stateScripts)
 			if (script != null) script.destroy();
 		stateScripts = [];
@@ -413,7 +413,7 @@ class MusicBeatState extends FlxState
 		});
 
 		#if HSCRIPT_ALLOWED
-		callOnScripts('onStepHit');
+		callOnGlobalScripts('onStepHit');
 		#end
 
 		if (curStep % 4 == 0)
@@ -430,7 +430,7 @@ class MusicBeatState extends FlxState
 		});
 
 		#if HSCRIPT_ALLOWED
-		callOnScripts('onBeatHit');
+		callOnGlobalScripts('onBeatHit');
 		#end
 	}
 
@@ -442,7 +442,7 @@ class MusicBeatState extends FlxState
 		});
 
 		#if HSCRIPT_ALLOWED
-		callOnScripts('onSectionHit');
+		callOnGlobalScripts('onSectionHit');
 		#end
 	}
 
