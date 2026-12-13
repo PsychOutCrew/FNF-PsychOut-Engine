@@ -195,7 +195,7 @@ public class LauncherActivity extends Activity {
         progLp.topMargin = LauncherTheme.dp(this, 8);
         launchCard.addView(launchProgress, progLp);
 
-        Switch autoSw = makeSwitch("Автозапуск при старте (3 сек)", autoLaunchEnabled, checked -> {
+                Switch autoSw = makeSwitch("Автозапуск при старте (3 сек)", autoLaunchEnabled, (btn, checked) -> {
             autoLaunchEnabled = checked;
             prefs.edit().putBoolean("auto_launch", checked).apply();
             if (checked) {
@@ -360,12 +360,12 @@ public class LauncherActivity extends Activity {
 
         LinearLayout behaviorCard = makeCard(box, false);
         behaviorCard.addView(makeTitle("Поведение лаунчера", 17f));
-        behaviorCard.addView(makeSwitch("Автозапуск через 3 секунды", autoLaunchEnabled, c -> {
+                behaviorCard.addView(makeSwitch("Автозапуск через 3 секунды", autoLaunchEnabled, (btn, c) -> {
             autoLaunchEnabled = c;
             prefs.edit().putBoolean("auto_launch", c).apply();
             setStatus("Настройка автозапуска сохранена");
         }));
-        behaviorCard.addView(makeSwitch("Проверять обновления при входе", prefs.getBoolean("auto_check_updates", true), c -> {
+                behaviorCard.addView(makeSwitch("Проверять обновления при входе", prefs.getBoolean("auto_check_updates", true), (btn, c) -> {
             prefs.edit().putBoolean("auto_check_updates", c).apply();
             setStatus("Автопроверка обновлений обновлена");
         }));
