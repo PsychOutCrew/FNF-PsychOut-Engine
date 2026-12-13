@@ -222,8 +222,7 @@ class MusicBeatState extends FlxState
 		hs.set('addTouchPadCamera', addTouchPadCamera);
 		hs.set('touchPad', touchPad);
 	}
-
-	public function callOnScripts(funcToRun:String, ?args:Array<Dynamic>):Dynamic
+		public function callOnGlobalScripts(funcToRun:String, ?args:Array<Dynamic>):Dynamic
 	{
 		var returnVal:Dynamic = LuaUtils.Function_Continue;
 		for (script in globalScripts)
@@ -256,14 +255,14 @@ class MusicBeatState extends FlxState
 
 		#if HSCRIPT_ALLOWED
 		loadStateScripts();
-		if (callOnScripts('onCreate') == LuaUtils.Function_Stop)
+		if (callOnGlobalScripts('onCreate') == LuaUtils.Function_Stop)
 			overrideState = true;
 		#end
 
 		super.create();
 
 		#if HSCRIPT_ALLOWED
-		callOnScripts('onCreatePost');
+		callOnGlobalScripts('onCreatePost');
 		#end
 
 		if(!skip) {
@@ -312,13 +311,13 @@ class MusicBeatState extends FlxState
 		});
 
 		#if HSCRIPT_ALLOWED
-		callOnScripts('onUpdate', [elapsed]);
+		callOnGlobalScripts('onUpdate', [elapsed]);
 		#end
 
 		super.update(elapsed);
 
 		#if HSCRIPT_ALLOWED
-		callOnScripts('onUpdatePost', [elapsed]);
+		callOnGlobalScripts('onUpdatePost', [elapsed]);
 		#end
 	}
 
