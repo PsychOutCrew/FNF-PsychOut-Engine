@@ -82,9 +82,12 @@
 		<haxelib name="grig.audio" if="BASE_GAME_FILES"/>
 		<haxelib name="funkin.vis" if="BASE_GAME_FILES"/>
 	</section>
-	<section unless="BASE_GAME_FILES">
-		<assets path="assets/base_game" rename="assets" exclude="*.mp3|weeks/week2.json|weeks/week3.json|weeks/week4.json|weeks/week5.json|weeks/week6.json|weeks/week7.json|weeks/weekend1.json|week2/*|week3/*|week4/*|week5/*|week6/*|week7/*|weekend1/*|images/philly/*|images/limo/*|images/christmas/*|images/weeb/*|images/tank/*" unless="web"/>
+		<section unless="BASE_GAME_FILES">
+		<assets path="assets/base_game/shared" rename="assets/shared" exclude="*.mp3|weeks/week2.json|weeks/week3.json|weeks/week4.json|weeks/week5.json|weeks/week6.json|weeks/week7.json|weeks/weekend1.json|images/philly/*|images/limo/*|images/christmas/*|images/weeb/*|images/tank/*" unless="web"/>
+		<assets path="assets/base_game/week1" rename="assets/week1" exclude="*.mp3" unless="web"/>
+		<assets path="assets/base_game/songs" rename="assets/songs" exclude="*.mp3|spookeez/*|south/*|monster/*|pico/*|philly/*|blammed/*|satin-panties/*|high/*|milf/*|cocoa/*|eggnog/*|winter-horrorland/*|senpai/*|roses/*|thorns/*|ugh/*|guns/*|stress/*|darnell/*|lit-up/*|2hot/*|blazin/*" unless="web"/>
 	</section>
+	
 	
 	
 	<section if="MODS_ALLOWED">
