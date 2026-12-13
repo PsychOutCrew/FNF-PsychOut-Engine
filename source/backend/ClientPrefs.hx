@@ -90,7 +90,6 @@ import states.TitleState;
 	public var discordRPC:Bool = true;
 	public var loadingScreen:Bool = true;
 	public var language:String = 'en-US';
-    public var autoLaunch:Bool = true;
 }
 
 class ClientPrefs {
