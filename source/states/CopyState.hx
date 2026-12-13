@@ -23,7 +23,7 @@
 package states;
 
 #if COPYSTATE_ALLOWED
-import states.LauncherState;
+import states.TitleState;
 import lime.utils.Assets as LimeAssets;
 import openfl.utils.Assets as OpenFLAssets;
 import openfl.utils.ByteArray;
@@ -62,8 +62,8 @@ class CopyState extends MusicBeatState
 		checkExistingFiles();
 		if (maxLoopTimes <= 0)
 		{
-		MusicBeatState.switchState(new LauncherState());
-			
+			MusicBeatState.switchState(new TitleState());
+			return;
 		}
 
 		CoolUtil.showPopUp("Seems like you have some missing files that are necessary to run the game\nPress OK to begin the copy process", Language.getPhrase('mobile_notice', 'Notice!'));
@@ -120,9 +120,7 @@ class CopyState extends MusicBeatState
 				
 				FlxG.sound.play(Paths.sound('confirmMenu')).onComplete = () ->
 				{
-				
-				MusicBeatState.switchState(new LauncherState());
-				
+					MusicBeatState.switchState(new TitleState());
 				};
 		
 				canUpdate = false;
