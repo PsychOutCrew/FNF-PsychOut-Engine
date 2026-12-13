@@ -50,9 +50,10 @@ class LauncherState extends MusicBeatState
 
 	override function create()
 	{
-		Paths.clearStoredMemory();
+				Paths.clearStoredMemory();
 		Paths.clearUnusedMemory();
 
+		@:privateAccess
 		Mods.updateModList();
 		Mods.parseList();
 		Mods.loadTopMod();
@@ -357,10 +358,12 @@ class LauncherState extends MusicBeatState
 				}
 			}
 
+						@:privateAccess
 			Mods.updateModList();
 			Mods.parseList();
 			Mods.loadTopMod();
 			refreshModsPill();
+
 
 			var installedName = singleRootFolder ? topFolders[0] : fallbackModName;
 			FlxG.sound.play(Paths.sound('confirmMenu'));
