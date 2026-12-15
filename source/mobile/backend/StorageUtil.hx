@@ -88,7 +88,11 @@ class StorageUtil
 		{
 			if (!FileSystem.exists(StorageUtil.getExternalStorageDirectory() + 'mods'))
 				FileSystem.createDirectory(StorageUtil.getExternalStorageDirectory() + 'mods');
+
+			if (!FileSystem.exists(StorageUtil.getExternalStorageDirectory() + 'modsList.txt'))
+				File.saveContent(StorageUtil.getExternalStorageDirectory() + 'modsList.txt', '');
 		}
+
 		catch (e:Dynamic)
 		{
 			CoolUtil.showPopUp(Language.getPhrase('create_directory_error', 'Please create directory to\n{1}\nPress OK to close the game', [StorageUtil.getExternalStorageDirectory()]), Language.getPhrase('mobile_error', "Error!"));
