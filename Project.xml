@@ -23,8 +23,9 @@
 	<define name="ACHIEVEMENTS_ALLOWED" />
 	<define name="DISCORD_ALLOWED" if="desktop" />
 	<define name="TRANSLATIONS_ALLOWED" />
-	<define name="COPYSTATE_ALLOWED" if="MODS_ALLOWED mobile"/>
+	<!-- <define name="COPYSTATE_ALLOWED" if="MODS_ALLOWED mobile"/> -->
 	<define name="VIDEOS_ALLOWED" if="desktop || mobile" unless="32bits"/>
+
 	<define name="IRIS_DEBUG"/>
 	
 	<define name="MULTITHREADED_LOADING" if="cpp" />
