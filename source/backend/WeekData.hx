@@ -160,14 +160,13 @@ class WeekData {
 		}
 	}
 
-	private static function getWeekFile(path:String):WeekFile {
+		private static function getWeekFile(path:String):WeekFile {
 		var rawJson:String = null;
 		#if MODS_ALLOWED
 		if(FileSystem.exists(path)) {
 			rawJson = File.getContent(path);
 		}
-		#else
-		if(OpenFlAssets.exists(path)) {
+		else #end if(OpenFlAssets.exists(path)) {
 			rawJson = Assets.getText(path);
 		}
 		#end
