@@ -69,44 +69,6 @@ jobs:
           haxelib run lime config JAVA_HOME $JAVA_HOME
           haxelib run lime config ANDROID_SETUP true
 
-      - name: Inject Native Android Launcher
-        if: inputs.name == 'Android'
-        run: |
-          python3 -c '
-          import os, shutil
-
-          tpl_root = os.path.expanduser("~/haxelib/lime/git/templates/android/template")
-          pkg_dir = os.path.join(tpl_root, "app/src/main/java/com/stepspro/psychout")
-          os.makedirs(pkg_dir, exist_ok=True)
-
-          for fn in ["LauncherTheme.java", "LauncherStorage.java", "LauncherActivity.java"]:
-              shutil.copy(os.path.join("android_launcher", fn), os.path.join(pkg_dir, fn))
-
-          manifest_path = os.path.join(tpl_root, "app/src/main/AndroidManifest.xml")
-          with open(manifest_path, "r", encoding="utf-8") as f:
-              xml = f.read()
-
-          xml = xml.replace("<category android:name=\"android.intent.category.LAUNCHER\" />", "")
-          xml = xml.replace("<category android:name=\"android.intent.category.LAUNCHER\"/>", "")
-
-          launcher_decl = """
-          <activity android:name="com.stepspro.psychout.LauncherActivity"
-              android:exported="true"
-              android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-              android:configChanges="orientation|screenSize|keyboardHidden">
-              <intent-filter>
-                  <action android:name="android.intent.action.MAIN" />
-                  <category android:name="android.intent.category.LAUNCHER" />
-              </intent-filter>
-          </activity>
-          """
-
-          xml = xml.replace("</application>", launcher_decl + "\n</application>")
-          with open(manifest_path, "w", encoding="utf-8") as f:
-              f.write(xml)
-          print("Native Android Launcher injected successfully!")
-          '
-
       - name: Compile
         run: haxelib run lime build ${{ inputs.buildArgs }}
 
@@ -127,4 +89,3 @@ jobs:
           name: ${{ inputs.artifactName }}
           path: ${{ inputs.artifactPath }}
           if-no-files-found: error
-          
