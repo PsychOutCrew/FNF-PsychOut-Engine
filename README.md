@@ -2,11 +2,9 @@
 
 # Friday Night Funkin': PsychOut Engine
 
-<img src="art/iconOG.png" alt="PsychOut Engine Logo" width="128"/>
+<img src="docs/img/logo.png" alt="PsychOut Engine Logo" width="140"/>
 
-![Version](https://badgen.net)
-![Base](https://badgen.net)
-![Platform](https://badgen.net)
+**A clean, mobile-focused fork of Friday Night Funkin': Psych Engine 1.0.4, crafted by PsychOutCrew.**
 
 [About](#about) • [Features](#features) • [Getting Started](#getting-started) • [Modding](#modding) • [Project Configuration](#project-configuration) • [Credits](#original-project-credits)
 
@@ -35,7 +33,7 @@ The project focuses on maintaining **100% compatibility** with existing Psych En
 ## Getting Started
 
 ### Downloads
-Check the **Releases** tab in the [PsychOutCrew/FNF-PsychOut-Engine](https://github.com) repository for available APK builds. Development builds are also available through **GitHub Actions**.
+Check the **[Releases](../../releases)** tab for available APK builds. Development builds are also available through **[GitHub Actions](../../actions)**.
 
 ### Building from Source
 1. Install **Haxe 4.3.6** and configure **Lime / OpenFL / HaxeFlixel** dependencies according to `Project.xml`.
@@ -75,7 +73,7 @@ Check the **Releases** tab in the [PsychOutCrew/FNF-PsychOut-Engine](https://git
 
 ## Original Project Credits
 
-* **Original Game:** [FunkinCrew on GitHub](https://github.com)
-* **Base Engine:** [ShadowMario/FNF-PsychEngine](https://github.com)
+* **Original Game:** Funkin' Crew (`FunkinCrew/Funkin`)
+* **Base Engine:** Shadow Mario & Psych Engine Team (`ShadowMario/FNF-PsychEngine`)
 * **Mobile Porting Framework:** Mobile Porting Team
 * **Language & Framework:** [Haxe](https://haxe.org) & [HaxeFlixel](https://haxeflixel.com)
