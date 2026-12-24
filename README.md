@@ -4,9 +4,9 @@
 
 <img src="art/iconOG.png" alt="PsychOut Engine Logo" width="128"/>
 
-![Version](https://shields.io)
-![Base](https://shields.io)
-![Platform](https://shields.io)
+![Version](https://badgen.net)
+![Base](https://badgen.net)
+![Platform](https://badgen.net)
 
 [About](#about) • [Features](#features) • [Getting Started](#getting-started) • [Modding](#modding) • [Project Configuration](#project-configuration) • [Credits](#original-project-credits)
 
@@ -35,7 +35,7 @@ The project focuses on maintaining **100% compatibility** with existing Psych En
 ## Getting Started
 
 ### Downloads
-Check the **[Releases](https://github.com)** section on GitHub for available APK builds. Development builds are also available through **[GitHub Actions](https://github.com)**.
+Check the **Releases** tab in the [PsychOutCrew/FNF-PsychOut-Engine](https://github.com) repository for available APK builds. Development builds are also available through **GitHub Actions**.
 
 ### Building from Source
 1. Install **Haxe 4.3.6** and configure **Lime / OpenFL / HaxeFlixel** dependencies according to `Project.xml`.
@@ -75,7 +75,7 @@ Check the **[Releases](https://github.com)** section on GitHub for available APK
 
 ## Original Project Credits
 
-* **Original Game:** [Funkin' Crew](https://github.com)
-* **Base Engine:** [Shadow Mario & Psych Engine Team](https://github.com)
+* **Original Game:** [FunkinCrew on GitHub](https://github.com)
+* **Base Engine:** [ShadowMario/FNF-PsychEngine](https://github.com)
 * **Mobile Porting Framework:** Mobile Porting Team
 * **Language & Framework:** [Haxe](https://haxe.org) & [HaxeFlixel](https://haxeflixel.com)
