@@ -48,6 +48,8 @@ class OptionsState extends MusicBeatState
 
 	var selectorLeft:Alphabet;
 	var selectorRight:Alphabet;
+	var vsliceNoticeText:FlxText;
+	var vsliceNoticeTween:FlxTween;
 
 	override function create()
 	{
@@ -89,12 +91,27 @@ class OptionsState extends MusicBeatState
 		selectorRight = new Alphabet(0, 0, '<', true);
 		add(selectorRight);
 
+		vsliceNoticeText = new FlxText(0, FlxG.height - 85, FlxG.width, 'Включено V-Slice управление', 26);
+		vsliceNoticeText.setFormat(Paths.font("vcr.ttf"), 26, FlxColor.LIME, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		vsliceNoticeText.borderSize = 2;
+		vsliceNoticeText.scrollFactor.set();
+		vsliceNoticeText.alpha = 0;
+		add(vsliceNoticeText);
+
 		changeSelection();
 		ClientPrefs.saveSettings();
 
 		addTouchPad('UP_DOWN', 'A_B_C');
 
 		super.create();
+	}
+
+	function showVSliceNotice()
+	{
+		FlxG.sound.play(Paths.sound('cancelMenu'));
+		if (vsliceNoticeTween != null) vsliceNoticeTween.cancel();
+		vsliceNoticeText.alpha = 1;
+		vsliceNoticeTween = FlxTween.tween(vsliceNoticeText, {alpha: 0}, 1.2, {startDelay: 0.6});
 	}
 
 	override function closeSubState()
@@ -120,10 +137,17 @@ class OptionsState extends MusicBeatState
 			if (controls.UI_DOWN_P)
 				changeSelection(1);
 			
-			if (touchPad.buttonC.justPressed || FlxG.keys.justPressed.CONTROL && controls.mobileC)
+			if (touchPad.buttonC.justPressed || (FlxG.keys.justPressed.CONTROL && controls.mobileC))
 			{
-				persistentUpdate = false;
-				openSubState(new mobile.substates.MobileControlSelectSubState());
+				if (ClientPrefs.data.vsliceControls)
+				{
+					showVSliceNotice();
+				}
+				else
+				{
+					persistentUpdate = false;
+					openSubState(new mobile.substates.MobileControlSelectSubState());
+				}
 			}
 
 			if (controls.BACK)
