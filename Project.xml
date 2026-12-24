@@ -2,7 +2,7 @@
 <project>
 	<!-- _________________________ Application Settings _________________________ -->
 
-		<app title="Friday Night Funkin': PsychOut Engine (Alpha)" file="PsychOutEngine" packageName="com.psychoutcrew.psychout" package="com.psychoutcrew.psychout" main="Main" version="0.1.0" company="PsychOutCrew" />
+	<app title="Friday Night Funkin': PsychOut Engine (Alpha)" file="PsychOutEngine" packageName="com.psychoutcrew.psychout" package="com.psychoutcrew.psychout" main="Main" version="0.1.0" company="PsychOutCrew" />
 
 	<!--Switch Export with Unique ApplicationID and Icon-->
 	<set name="APP_ID" value="0x0100f6c013bbc000" />
@@ -55,17 +55,17 @@
 
 	<!-- __________________________ Game Assets & Etc. __________________________ -->
 
-	<!-- Assets (Tutorial & Week 1 kept intact, Weeks 2-7 & Weekend 1 excluded) -->
+	<!-- Assets (All standard weeks intact) -->
 	<assets path="assets/fonts" />
 	<assets path="assets/shared"        exclude="*.ogg" if="web"/>
 	<assets path="assets/shared"        exclude="*.mp3" unless="web"/>
 	<assets path="assets/embed"         exclude="*.ogg" if="web" embed="true"/>
 	<assets path="assets/embed"         exclude="*.mp3" unless="web" embed="true"/>
 	<assets path="assets/videos"        exclude="*" if="VIDEOS_ALLOWED"/>
-	<assets path="assets/songs"         exclude="*.ogg|spookeez/*|south/*|monster/*|pico/*|philly/*|blammed/*|satin-panties/*|high/*|milf/*|cocoa/*|eggnog/*|winter-horrorland/*|senpai/*|roses/*|thorns/*|ugh/*|guns/*|stress/*|darnell/*|lit-up/*|2hot/*|blazin/*" if="web"/>
-	<assets path="assets/songs"         exclude="*.mp3|spookeez/*|south/*|monster/*|pico/*|philly/*|blammed/*|satin-panties/*|high/*|milf/*|cocoa/*|eggnog/*|winter-horrorland/*|senpai/*|roses/*|thorns/*|ugh/*|guns/*|stress/*|darnell/*|lit-up/*|2hot/*|blazin/*" unless="web"/>
-	<assets path="assets/week_assets"   rename="assets" exclude="*.ogg|weeks/week2.json|weeks/week3.json|weeks/week4.json|weeks/week5.json|weeks/week6.json|weeks/week7.json|weeks/weekend1.json|images/philly/*|images/limo/*|images/christmas/*|images/weeb/*|images/tank/*" if="web"/>
-	<assets path="assets/week_assets"   rename="assets" exclude="*.mp3|weeks/week2.json|weeks/week3.json|weeks/week4.json|weeks/week5.json|weeks/week6.json|weeks/week7.json|weeks/weekend1.json|images/philly/*|images/limo/*|images/christmas/*|images/weeb/*|images/tank/*" unless="web"/>
+	<assets path="assets/songs"         exclude="*.ogg" if="web"/>
+	<assets path="assets/songs"         exclude="*.mp3" unless="web"/>
+	<assets path="assets/week_assets"   rename="assets" exclude="*.ogg" if="web"/>
+	<assets path="assets/week_assets"   rename="assets" exclude="*.mp3" unless="web"/>
 	
 	<section if="TITLE_SCREEN_EASTER_EGG">
 		<assets path="assets/secrets" rename="assets/shared" exclude="*.ogg" if="web"/>
@@ -83,14 +83,10 @@
 		<haxelib name="grig.audio" if="BASE_GAME_FILES"/>
 		<haxelib name="funkin.vis" if="BASE_GAME_FILES"/>
 	</section>
-		<section unless="BASE_GAME_FILES">
-		<assets path="assets/base_game/shared" rename="assets/shared" exclude="*.mp3|weeks/week2.json|weeks/week3.json|weeks/week4.json|weeks/week5.json|weeks/week6.json|weeks/week7.json|weeks/weekend1.json|images/philly/*|images/limo/*|images/christmas/*|images/weeb/*|images/tank/*" unless="web"/>
-		<assets path="assets/base_game/week1" rename="assets/week1" exclude="*.mp3" unless="web"/>
-		<assets path="assets/base_game/songs" rename="assets/songs" exclude="*.mp3|spookeez/*|south/*|monster/*|pico/*|philly/*|blammed/*|satin-panties/*|high/*|milf/*|cocoa/*|eggnog/*|winter-horrorland/*|senpai/*|roses/*|thorns/*|ugh/*|guns/*|stress/*|darnell/*|lit-up/*|2hot/*|blazin/*" unless="web"/>
+	<section unless="BASE_GAME_FILES">
+		<assets path="assets/base_game" rename="assets" exclude="*.mp3" unless="web"/>
 	</section>
-	
-	
-	
+
 	<section if="MODS_ALLOWED">
 		<assets path='example_mods' rename='mods' embed='false' />
 		<assets path='list.txt' rename='modsList.txt' />
