@@ -38,6 +38,16 @@ class MobileOptionsSubState extends BaseOptionsMenu
 		title = 'Mobile Options';
 		rpcTitle = 'Mobile Options Menu'; // for Discord Rich Presence, fuck it
 
+		option = new Option('V-Slice Controls',
+			'If checked, replaces standard hitboxes/pads with direct touch controls on bottom corner strums.',
+			'vsliceControls', BOOL);
+		addOption(option);
+
+		option = new Option('V-Slice Visuals',
+			'If checked, enables V-Slice style arrow layout and visuals.',
+			'vsliceVisuals', BOOL);
+		addOption(option);
+
 		option = new Option('Extra Controls', 'Select how many extra buttons you prefer to have?\nThey can be used for mechanics with LUA or HScript.',
 			'extraButtons', STRING, exControlTypes);
 		addOption(option);
