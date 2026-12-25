@@ -641,24 +641,30 @@ class Paths
 	}
 	#end
 
-	public static function readDirectory(directory:String):Array<String>
+		public static function readDirectory(directory:String):Array<String>
 	{
 		#if MODS_ALLOWED
-		return FileSystem.readDirectory(directory);
-		#else
+		if (FileSystem.exists(directory) && FileSystem.isDirectory(directory))
+			return FileSystem.readDirectory(directory);
+		#end
+
+		var cleanDir:String = directory.contains(':') ? directory.split(':')[1] : directory;
+		if (!cleanDir.endsWith('/')) cleanDir += '/';
+
 		var dirs:Array<String> = [];
-		for(dir in Assets.list().filter(folder -> folder.startsWith(directory)))
+		for (asset in Assets.list())
 		{
-			@:privateAccess
-			for(library in lime.utils.Assets.libraries.keys())
+			var assetPath:String = asset.contains(':') ? asset.split(':')[1] : asset;
+			if (assetPath.startsWith(cleanDir))
 			{
-				if(library != 'default' && Assets.exists('$library:$dir') && (!dirs.contains('$library:$dir') || !dirs.contains(dir)))
-					dirs.push('$library:$dir');
-				else if(Assets.exists(dir) && !dirs.contains(dir))
-					dirs.push(dir);
+				var rel:String = assetPath.substr(cleanDir.length);
+				if (rel.length > 0)
+				{
+					var topItem:String = rel.split('/')[0];
+					if (topItem.length > 0 && !dirs.contains(topItem))
+						dirs.push(topItem);
+				}
 			}
 		}
-		return dirs.map(dir -> dir.substr(dir.lastIndexOf("/") + 1));
-		#end
+		return dirs;
 	}
-}
