@@ -7,7 +7,7 @@ permissions:
 
 env:
   PROJECT_NAME: PsychOutEngine
-  REPO_PATH: StepsPro112/FNF-PsychOut-Engine
+  REPO_PATH: PsychOutCrew/FNF-PsychOut-Engine
 
 jobs:
   get-commit-hash:
@@ -71,8 +71,8 @@ jobs:
       - name: Publish The Release
         uses: softprops/action-gh-release@v2
         with:
-          name: "DevBuild ${{ needs.get-commit-hash.outputs.commit_hash }}"
-          tag_name: "devbuild-${{ needs.get-commit-hash.outputs.commit_hash }}"
+          name: "DevBuild ${{ needs.get_commit_hash.outputs.commit_hash }}"
+          tag_name: "devbuild-${{ needs.get_commit_hash.outputs.commit_hash }}"
           prerelease: true
           files: |
             /home/runner/*.apk
