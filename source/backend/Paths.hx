@@ -295,7 +295,7 @@ class Paths
 		return (OpenFlAssets.exists(path, TEXT)) ? Assets.getText(path) : null;
 	}
 
-	}
+	
 
 	inline static public function font(key:String)
 	{
