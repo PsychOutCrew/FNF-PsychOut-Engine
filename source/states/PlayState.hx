@@ -2945,18 +2945,104 @@ class PlayState extends MusicBeatState
 	}
 
 	// Hold notes
+		private function updateVSliceTouches():Void
+	{
+		if (!ClientPrefs.data.vsliceControls) return;
+
+		var newHeld:Array<Bool> = [false, false, false, false];
+		var activeIds:Array<Int> = [];
+
+		for (touch in FlxG.touches.list)
+		{
+			if (touch == null) continue;
+			var pos:FlxPoint = touch.getWorldPosition(camHUD);
+
+			if (touch.justPressed)
+			{
+				var bestIdx:Int = -1;
+				var bestDist:Float = 999999;
+
+				for (i in 0...playerStrums.length)
+				{
+					var s:StrumNote = playerStrums.members[i];
+					if (s == null) continue;
+
+					var padX:Float = 28;
+					var padY:Float = 90;
+					if (pos.x >= s.x - padX && pos.x <= s.x + s.width + padX &&
+						pos.y >= s.y - padY && pos.y <= s.y + s.height + padY)
+					{
+						var cx:Float = s.x + s.width * 0.5;
+						var cy:Float = s.y + s.height * 0.5;
+						var dist:Float = Math.abs(pos.x - cx) + Math.abs(pos.y - cy);
+						if (dist < bestDist)
+						{
+							bestDist = dist;
+							bestIdx = i;
+						}
+					}
+				}
+
+				if (bestIdx != -1)
+				{
+					vsliceTouchMap.set(touch.touchPointID, bestIdx);
+					if (!vsliceHeld[bestIdx])
+					{
+						keyPressed(bestIdx);
+					}
+				}
+			}
+
+			if (touch.pressed && vsliceTouchMap.exists(touch.touchPointID))
+			{
+				var mappedIdx:Int = vsliceTouchMap.get(touch.touchPointID);
+				activeIds.push(touch.touchPointID);
+				newHeld[mappedIdx] = true;
+			}
+			else if (touch.justReleased && vsliceTouchMap.exists(touch.touchPointID))
+			{
+				vsliceTouchMap.remove(touch.touchPointID);
+			}
+		}
+
+		var keysToRemove:Array<Int> = [];
+		for (id in vsliceTouchMap.keys())
+		{
+			if (!activeIds.contains(id))
+				keysToRemove.push(id);
+		}
+		for (id in keysToRemove)
+		{
+			vsliceTouchMap.remove(id);
+		}
+
+		for (i in 0...4)
+		{
+			if (vsliceHeld[i] && !newHeld[i])
+			{
+				keyReleased(i);
+			}
+			vsliceHeld[i] = newHeld[i];
+		}
+	}
+
+	// Hold notes
 	private function keysCheck():Void
 	{
+		updateVSliceTouches();
+
 		// HOLDING
 		var holdArray:Array<Bool> = [];
 		var pressArray:Array<Bool> = [];
 		var releaseArray:Array<Bool> = [];
-		for (key in keysArray)
+		for (i in 0...keysArray.length)
 		{
-			holdArray.push(controls.pressed(key));
+			var key:String = keysArray[i];
+			holdArray.push(controls.pressed(key) || (ClientPrefs.data.vsliceControls && vsliceHeld[i]));
 			pressArray.push(controls.justPressed(key));
 			releaseArray.push(controls.justReleased(key));
 		}
+
 
 		// TO DO: Find a better way to handle controller inputs, this should work for now
 		if(controls.controllerMode && pressArray.contains(true))
