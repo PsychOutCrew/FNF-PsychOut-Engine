@@ -276,6 +276,11 @@ class PlayState extends MusicBeatState
 
 	public var luaTouchPad:TouchPad;
 
+		// V-Slice touch controls tracking
+	private var vsliceTouchMap:Map<Int, Int> = new Map<Int, Int>();
+	private var vsliceHeld:Array<Bool> = [false, false, false, false];
+	
+
 	override public function create()
 	{
 		//trace('Playback Rate: ' + playbackRate);
@@ -623,10 +628,18 @@ class PlayState extends MusicBeatState
 			}
 		#end
 		
-		addMobileControls();
-		mobileControls.instance.visible = true;
-		mobileControls.onButtonDown.add(onButtonPress);
-		mobileControls.onButtonUp.add(onButtonRelease);
+				addMobileControls();
+		if (ClientPrefs.data.vsliceControls)
+		{
+			mobileControls.instance.visible = false;
+			mobileControls.instance.active = false;
+		}
+		else
+		{
+			mobileControls.instance.visible = true;
+			mobileControls.onButtonDown.add(onButtonPress);
+			mobileControls.onButtonUp.add(onButtonRelease);
+		}
 
 		if(eventNotes.length > 0)
 		{
