@@ -125,24 +125,49 @@ class MobileData
 		return buttonsInstance;
 	}
 
-	public static function readDirectory(folder:String, map:Dynamic)
+		public static function readDirectory(folder:String, map:Dynamic)
 	{
 		folder = folder.contains(':') ? folder.split(':')[1] : folder;
 
-		#if MODS_ALLOWED if (FileSystem.exists(folder)) #end
-		for (file in Paths.readDirectory(folder))
+		var files:Array<String> = Paths.readDirectory(folder);
+		if (files == null) files = [];
+		if (files.length == 0)
+
+		{
+			for (assetPath in Assets.list())
+			{
+				if (assetPath.startsWith(folder + '/') && Path.extension(assetPath) == 'json')
+				{
+					files.push(assetPath);
+				}
+			}
+		}
+
+		for (file in files)
 		{
 			var fileWithNoLib:String = file.contains(':') ? file.split(':')[1] : file;
 			if (Path.extension(fileWithNoLib) == 'json')
 			{
-				file = Path.join([folder, Path.withoutDirectory(file)]);
-				var str = #if MODS_ALLOWED File.getContent(file) #else Assets.getText(file) #end;
-				var json:TouchButtonsData = cast Json.parse(str);
-				var mapKey:String = Path.withoutDirectory(Path.withoutExtension(fileWithNoLib));
-				map.set(mapKey, json);
+				var fullPath:String = file.startsWith(folder) ? file : Path.join([folder, Path.withoutDirectory(file)]);
+				var str:String = null;
+				#if MODS_ALLOWED
+				if (FileSystem.exists(fullPath))
+					str = File.getContent(fullPath);
+				else
+				#end
+				if (Assets.exists(fullPath))
+					str = Assets.getText(fullPath);
+
+				if (str != null)
+				{
+					var json:TouchButtonsData = cast Json.parse(str);
+					var mapKey:String = Path.withoutDirectory(Path.withoutExtension(fileWithNoLib));
+					map.set(mapKey, json);
+				}
 			}
 		}
 	}
+
 
 	static function set_mode(mode:Int = 3)
 	{
