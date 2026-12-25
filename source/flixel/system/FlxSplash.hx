@@ -102,7 +102,7 @@ class FlxSplash extends FlxState
 		#if FLX_SOUND_SYSTEM
 		if (!muted)
 		{
-			FlxG.sound.create("flixel/sounds/flixel").play();
+	    	FlxG.sound.play("flixel/sounds/flixel");
 		}
 		#end
 	}
