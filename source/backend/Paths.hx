@@ -668,3 +668,4 @@ class Paths
 		}
 		return dirs;
 	}
+}
