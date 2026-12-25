@@ -125,30 +125,18 @@ class MobileData
 		return buttonsInstance;
 	}
 
-		public static function readDirectory(folder:String, map:Dynamic)
+			public static function readDirectory(folder:String, map:Dynamic)
 	{
-		folder = folder.contains(':') ? folder.split(':')[1] : folder;
-
-		var files:Array<String> = Paths.readDirectory(folder);
+		var cleanFolder:String = folder.contains(':') ? folder.split(':')[1] : folder;
+		var files:Array<String> = Paths.readDirectory(cleanFolder);
 		if (files == null) files = [];
-		if (files.length == 0)
-
-		{
-			for (assetPath in Assets.list())
-			{
-				if (assetPath.startsWith(folder + '/') && Path.extension(assetPath) == 'json')
-				{
-					files.push(assetPath);
-				}
-			}
-		}
 
 		for (file in files)
 		{
 			var fileWithNoLib:String = file.contains(':') ? file.split(':')[1] : file;
 			if (Path.extension(fileWithNoLib) == 'json')
 			{
-				var fullPath:String = file.startsWith(folder) ? file : Path.join([folder, Path.withoutDirectory(file)]);
+				var fullPath:String = Path.join([cleanFolder, Path.withoutDirectory(fileWithNoLib)]);
 				var str:String = null;
 				#if MODS_ALLOWED
 				if (FileSystem.exists(fullPath))
