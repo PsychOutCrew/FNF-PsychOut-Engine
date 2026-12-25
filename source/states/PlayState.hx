@@ -1610,8 +1610,54 @@ class PlayState extends MusicBeatState
 
 			strumLineNotes.add(babyArrow);
 			babyArrow.playerPosition();
+
+			if (ClientPrefs.data.vsliceControls || ClientPrefs.data.vsliceVisuals)
+			{
+				applyVSliceLayout(babyArrow, player, i);
+			}
 		}
 	}
+
+	private function applyVSliceLayout(strum:StrumNote, player:Int, index:Int):Void
+	{
+		if (ClientPrefs.data.vsliceControls)
+		{
+			if (player == 1)
+			{
+				var bigScale:Float = (isPixelStage ? daPixelZoom : 0.7) * 1.35;
+				strum.scale.set(bigScale, bigScale);
+				strum.updateHitbox();
+
+				var marginX:Float = 35;
+				var spacing:Float = strum.width + 22;
+				var posY:Float = FlxG.height - strum.height - 30;
+
+				switch (index)
+				{
+					case 0: strum.x = marginX;
+					case 1: strum.x = marginX + spacing;
+					case 2: strum.x = FlxG.width - marginX - spacing - strum.width;
+					case 3: strum.x = FlxG.width - marginX - strum.width;
+				}
+				strum.y = posY;
+				strum.downScroll = false;
+			}
+			else
+			{
+				var miniScale:Float = (isPixelStage ? daPixelZoom : 0.7) * 0.52;
+				strum.scale.set(miniScale, miniScale);
+				strum.updateHitbox();
+				strum.x = 24 + (index * (strum.width + 6));
+				strum.y = 42;
+			}
+		}
+
+		if (ClientPrefs.data.vsliceVisuals)
+		{
+			strum.alpha = (player == 1) ? 0.85 : 0.75;
+		}
+	}
+
 
 	override function openSubState(SubState:FlxSubState)
 	{
@@ -1866,6 +1912,11 @@ class PlayState extends MusicBeatState
 
 							var strum:StrumNote = strumGroup.members[daNote.noteData];
 							daNote.followStrumNote(strum, fakeCrochet, songSpeed / playbackRate);
+
+							if (ClientPrefs.data.vsliceControls && !daNote.mustPress)
+							{
+								daNote.visible = false;
+							}
 
 							if(daNote.mustPress)
 							{
